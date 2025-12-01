@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FOXANA — Be the fox, not the prey</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="FOXANA — the sly Solana fox. Community meme coin for smart degens. Be the fox, not the prey."
+  />
+  <style>
+    :root {
+      --bg-dark: #05060b;
+      --bg-card: rgba(12, 15, 30, 0.9);
+      --accent-1: #a259ff;
+      --accent-2: #29e3c1;
+      --accent-3: #ff914d;
+      --text-main: #f5f5ff;
+      --text-muted: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.25);
+      --radius-xl: 24px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body.pet-mode {
+      cursor: default;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 80px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(2, 6, 23, 0.85),
+        rgba(2, 6, 23, 0.55),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 18px;
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 10%, #fff 0, #ffedd5 15%, #f97316 40%, #7c2d12 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .brand-logo::after {
+      /* маленький хвостик справа */
+      content: "";
+      position: absolute;
+      right: -12px;
+      bottom: 2px;
+      width: 22px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fed7aa, #f97316);
+      transform: rotate(-18deg);
+    }
+
+    .brand-logo span {
+      font-size: 20px;
+    }
+
+    .brand-text-title {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .brand-text-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    nav a {
+      padding: 6px 8px;
+      border-radius: 999px;
+      transition: background var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    nav a:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background-image: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      border: none;
+      color: #020617;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.45);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        filter var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.02);
+      filter: brightness(1.03);
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.6);
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(30, 64, 175, 0.75);
+      border-color: rgba(191, 219, 254, 0.9);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      margin-top: 22px;
+      margin-bottom: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      nav {
+        display: none;
+      }
+      header {
+        position: static;
+      }
+      .page {
+        padding-inline: 12px;
+      }
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 3.2vw, 40px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta span {
+      color: var(--accent-2);
+    }
+
+    .card-fox {
+      background: radial-gradient(circle at 10% 0, rgba(56, 189, 248, 0.25) 0, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(245, 158, 11, 0.35) 0, transparent 50%),
+        var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 18px;
+      position: relative;
+      overflow: hidden;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-fox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .pill span {
+      font-size: 14px;
+    }
+
+    .fox-area {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fox-glow {
+      position: absolute;
+      inset: 12% 14%;
+      background: radial-gradient(circle at 50% 5%, rgba(254, 249, 195, 0.45) 0, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(248, 250, 252, 0.22) 0, transparent 55%);
+      opacity: 0.85;
+      filter: blur(6px);
+      z-index: 0;
+    }
+
+    .fox-orbit {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      box-shadow: 0 0 18px rgba(148, 163, 184, 0.25);
+      transform: rotate(-8deg);
+      z-index: 0;
+    }
+
+    .fox-img-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 170px;
+      height: 170px;
+      border-radius: 32px;
+      background: radial-gradient(circle at 20% 10%, #fff7ed 0, #fed7aa 22%, #f97316 55%, #7c2d12 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+    }
+
+    .fox-img-wrapper::after {
+      /* белый животик */
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      width: 80px;
+      height: 80px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 50% 20%, #fef9c3 0, #fee2b3 40%, #fed7aa 70%);
+      opacity: 0.9;
+    }
+
+    .fox-img {
+      position: relative;
+      width: 75%;
+      height: auto;
+      image-rendering: auto;
+    }
+
+    .fox-eyes {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+    }
+
+    .fox-eye {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #111827;
+      box-shadow: 0 0 0 2px #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .fox-iris {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #eab308;
+    }
+
+    .fox-mouth {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 18px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      border: 2px solid #1f2937;
+      border-top: none;
+      background: radial-gradient(circle at 50% 0, #fecaca 0, #fee2e2 55%, transparent 80%);
+    }
+
+    .fox-ear {
+      position: absolute;
+      top: 7%;
+      width: 36px;
+      height: 40px;
+      background: linear-gradient(145deg, #f97316, #7c2d12);
+      border-radius: 8px 24px 2px 24px;
+      transform-origin: bottom center;
+    }
+
+    .fox-ear-inner {
+      position: absolute;
+      inset: 8px;
+      border-radius: inherit;
+      background: linear-gradient(145deg, #fed7aa, #f97316);
+    }
+
+    .fox-ear.left {
+      left: 16%;
+      transform: rotate(-20deg);
+    }
+
+    .fox-ear.right {
+      right: 16%;
+      transform: scaleX(-1) rotate(-20deg);
+    }
+
+    .fox-tail {
+      position: absolute;
+      right: -20px;
+      bottom: 8px;
+      width: 130px;
+      height: 70px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f97316, #7c2d12);
+      transform: rotate(12deg);
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .fox-tail::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: -4px;
+      width: 70px;
+      height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fef9c3, #fed7aa);
+    }
+
+    .fox-img-wrapper.being-petted {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 26px 55px rgba(56, 189, 248, 0.55);
+    }
+
+    .fox-img-wrapper.pet-active {
+      animation: fox-wiggle 0.6s ease-out;
+    }
+
+    @keyframes fox-wiggle {
+      0% {
+        transform: translateY(-4px) rotate(0deg) scale(1.02);
+      }
+      25% {
+        transform: translateY(-2px) rotate(-3deg) scale(1.02);
+      }
+      50% {
+        transform: translateY(-4px) rotate(3deg) scale(1.02);
+      }
+      75% {
+        transform: translateY(-2px) rotate(-2deg) scale(1.02);
+      }
+      100% {
+        transform: translateY(-4px) rotate(0deg) scale(1.02);
+      }
+    }
+
+    .fox-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fox-status span {
+      font-size: 13px;
+    }
+
+    .pet-toggle {
+      margin-left: auto;
+    }
+
+    /* Hand cursor element */
+    .pet-hand {
+      position: fixed;
+      z-index: 100;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #fee2b3 45%, #f97316 85%);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease-out, transform 0.07s ease-out;
+    }
+
+    .pet-hand.visible {
+      opacity: 1;
+    }
+
+    .pet-hand.pet-down {
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+
+    /* Sections */
+
+    section {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      margin-bottom: 12px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-1);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-soft);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-soft);
+      font-size: 13px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    ul.list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 6px;
+    }
+
+    ul.list li {
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+
+    ul.list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-2);
+    }
+
+    .tokenomics-pie {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .tokenomics-pie {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .token-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .token-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .token-bar-label {
+      min-width: 120px;
+      color: var(--text-muted);
+    }
+
+    .token-bar-track {
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(30, 64, 175, 0.5);
+      overflow: hidden;
+    }
+
+    .token-bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    }
+
+    .token-bar-value {
+      min-width: 38px;
+      text-align: right;
+      color: var(--accent-2);
+    }
+
+    .roadmap-list {
+      font-size: 13px;
+    }
+
+    .roadmap-phase {
+      margin-bottom: 10px;
+    }
+
+    .roadmap-phase strong {
+      color: var(--accent-2);
+    }
+
+    .docs {
+      font-size: 13px;
+    }
+
+    .docs h3 {
+      font-size: 15px;
+      margin: 10px 0 4px;
+    }
+
+    .docs h4 {
+      font-size: 14px;
+      margin: 8px 0 3px;
+    }
+
+    .docs p {
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .docs ul {
+      margin-left: 16px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .docs li {
+      margin-bottom: 3px;
+    }
+
+    .faq-item {
+      margin-bottom: 8px;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .faq-a {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 22px;
+    }
+
+    footer a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="pet-hand" id="pet-hand" aria-hidden="true">🤚</div>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <span>🦊</span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-text-title">FOXANA</div>
+          <div class="brand-text-sub">Solana fox for smart degens</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#docs">Docs</a>
+        <a href="#faq">FAQ</a>
+        <button class="btn-secondary" onclick="document.getElementById('docs').scrollIntoView({behavior:'smooth'})">
+          📄 Docs
+        </button>
+        <a
+          class="btn-primary"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💱 Buy on DEX
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <div class="hero-kicker">Community meme coin on Solana</div>
+          <h1 class="hero-title">
+            Be the <span class="hero-gradient">fox</span>, not the prey.
+          </h1>
+          <p class="hero-subtitle">
+            FOXANA is a community-driven meme coin on Solana for traders who are
+            tired of being exit liquidity. No VC, no fake volume, no guaranteed
+            pumps — just memes, Solana and survival.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              💱 Launch DEX
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              🐦 Follow on X
+            </a>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              💬 Join Telegram
+            </a>
+          </div>
+          <div class="hero-meta">
+            Ticker: <span>$FOXA</span> · Chain: <span>Solana</span> · Supply:
+            <span>1,000,000,000</span>
+          </div>
+        </div>
+
+        <!-- FOX PETTING CARD -->
+        <div class="card-fox" aria-label="FOXANA pet simulator">
+          <div class="card-fox-header">
+            <div class="pill">
+              <span>🦊</span>
+              Pet FOXANA
+            </div>
+            <button class="btn-secondary pet-toggle" id="pet-toggle" type="button">
+              ✋ Pet the fox
+            </button>
+          </div>
+
+          <div class="fox-area">
+            <div class="fox-glow"></div>
+            <div class="fox-orbit"></div>
+            <div class="fox-img-wrapper" id="fox-wrapper">
+              <!-- Здесь можно заменить на настоящую картинку лисы, если захочешь -->
+              <!-- <img src="assets/foxana-fox.png" alt="FOXANA the Solana fox" class="fox-img" /> -->
+              <div class="fox-ear left">
+                <div class="fox-ear-inner"></div>
+              </div>
+              <div class="fox-ear right">
+                <div class="fox-ear-inner"></div>
+              </div>
+              <div class="fox-eyes">
+                <div class="fox-eye">
+                  <div class="fox-iris"></div>
+                </div>
+                <div class="fox-eye">
+                  <div class="fox-iris"></div>
+                </div>
+              </div>
+              <div class="fox-mouth"></div>
+              <div class="fox-tail"></div>
+            </div>
+          </div>
+
+          <div class="fox-status" id="fox-status" aria-live="polite">
+            <span>💤</span>
+            FOXANA is chilling. Tap "Pet the fox" to wake her up.
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-header">
+          <div class="section-kicker">About</div>
+          <h2 class="section-title">What is FOXANA?</h2>
+          <p class="section-subtitle">
+            FOXANA was born in the wild Solana woods, where new tokens spawn every
+            minute and every second one is a rug. While everyone chased the next dog,
+            one sly fox decided to play different.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="badge">🦊 Meme with a brain</div>
+            <h3>Not just another dog coin</h3>
+            <p>
+              FOXANA is a Solana-native meme coin built around the idea of
+              <strong>“smart degen”</strong>. You can still ape, but with a fox
+              mindset: reading liquidity, respecting charts, and avoiding obvious rugs.
+            </p>
+          </div>
+          <div class="card">
+            <div class="badge">🤝 Community first</div>
+            <h3>Owned by the pack</h3>
+            <p>
+              No hidden VC bag, no stealth dev allocation that nukes the chart.
+              Distribution is focused on community, liquidity and long-term builders,
+              not on early private rounds.
+            </p>
+          </div>
+          <div class="card">
+            <div class="badge">⚙️ Utility-ready</div>
+            <h3>Hooks into trader tools</h3>
+            <p>
+              FOXANA is designed to plug into bots, analytics and trader tools:
+              gated access, discounts, and governance around what the pack wants to
+              build next.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOKENOMICS -->
+      <section id="tokenomics">
+        <div class="section-header">
+          <div class="section-kicker">Tokenomics</div>
+          <h2 class="section-title">How $FOXA is distributed</h2>
+          <p class="section-subtitle">
+            Simple, transparent and focused on community. Total supply is fixed at
+            <strong>1,000,000,000 $FOXA</strong>.
+          </p>
+        </div>
+
+        <div class="card tokenomics-pie">
+          <div>
+            <h3>Distribution</h3>
+            <p class="section-subtitle" style="margin-bottom:8px;">
+              Example community-focused breakdown (you can adjust later, but keep it
+              public and verifiable on-chain):
+            </p>
+            <div class="token-bars">
+              <div class="token-bar-row">
+                <div class="token-bar-label">Community &amp; Airdrops</div>
+                <div class="token-bar-track">
+                  <div class="token-bar-fill" style="width:40%;"></div>
+                </div>
+                <div class="token-bar-value">40%</div>
+              </div>
+              <div class="token-bar-row">
+                <div class="token-bar-label">Liquidity &amp; LP Rewards</div>
+                <div class="token-bar-track">
+                  <div class="token-bar-fill" style="width:20%;"></div>
+                </div>
+                <div class="token-bar-value">20%</div>
+              </div>
+              <div class="token-bar-row">
+                <div class="token-bar-label">Marketing &amp; KOLs</div>
+                <div class="token-bar-track">
+                  <div class="token-bar-fill" style="width:15%;"></div>
+                </div>
+                <div class="token-bar-value">15%</div>
+              </div>
+              <div class="token-bar-row">
+                <div class="token-bar-label">DAO Treasury</div>
+                <div class="token-bar-track">
+                  <div class="token-bar-fill" style="width:15%;"></div>
+                </div>
+                <div class="token-bar-value">15%</div>
+              </div>
+              <div class="token-bar-row">
+                <div class="token-bar-label">Builders &amp; Reserve</div>
+                <div class="token-bar-track">
+                  <div class="token-bar-fill" style="width:10%;"></div>
+                </div>
+                <div class="token-bar-value">10%</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3>Key principles</h3>
+            <ul class="list">
+              <li>Fixed supply, no hidden mint after launch.</li>
+              <li>
+                Liquidity added on Solana DEX, LP tokens locked or burned. Links to
+                lock TX are public.
+              </li>
+              <li>
+                Marketing &amp; KOL allocations vest over time, not dumped on day one.
+              </li>
+              <li>
+                DAO treasury is controlled by multisig or on-chain governance over
+                time.
+              </li>
+              <li>
+                Builders are rewarded transparently from the reserve allocation.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROADMAP -->
+      <section id="roadmap">
+        <div class="section-header">
+          <div class="section-kicker">Roadmap</div>
+          <h2 class="section-title">FOXANA survival plan</h2>
+          <p class="section-subtitle">
+            No overpromising. Just realistic steps for a meme coin that wants to
+            last longer than one hype cycle.
+          </p>
+        </div>
+
+        <div class="card roadmap-list">
+          <div class="roadmap-phase">
+            <strong>Phase 1 — Birth of the fox</strong>
+            <ul class="list">
+              <li>Deploy $FOXA token on Solana.</li>
+              <li>Add initial liquidity and lock/burn LP.</li>
+              <li>Launch website, X (Twitter) and Telegram.</li>
+              <li>First memes, first community airdrops.</li>
+            </ul>
+          </div>
+          <div class="roadmap-phase">
+            <strong>Phase 2 — Build the pack</strong>
+            <ul class="list">
+              <li>List on major Solana trackers and DEX aggregators.</li>
+              <li>Structured community quests (content, threads, memes).</li>
+              <li>KOL campaigns with transparent, vested allocations.</li>
+              <li>Basic utility integrations with trader tools.</li>
+            </ul>
+          </div>
+          <div class="roadmap-phase">
+            <strong>Phase 3 — Fox tools &amp; DAO</strong>
+            <ul class="list">
+              <li>Gated analytics / bot features for FOXA holders.</li>
+              <li>DAO treasury proposals and community votes.</li>
+              <li>Collaborations with other Solana-native projects.</li>
+              <li>Iterate, survive, meme harder.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCS -->
+      <section id="docs">
+        <div class="section-header">
+          <div class="section-kicker">Docs</div>
+          <h2 class="section-title">FOXANA documentation</h2>
+          <p class="section-subtitle">
+            High-level documentation that you can later move into a dedicated /docs
+            section or GitHub repo.
+          </p>
+        </div>
+
+        <div class="card docs">
+          <h3>1. Overview</h3>
+          <p>
+            FOXANA ($FOXA) is a community-driven meme coin on the Solana blockchain.
+            Its main goal is to unite “smart degens” — traders who love memes but also
+            care about transparency, security and sustainable token design.
+          </p>
+
+          <h4>Token details</h4>
+          <ul>
+            <li><strong>Name:</strong> FOXANA</li>
+            <li><strong>Ticker:</strong> $FOXA</li>
+            <li><strong>Chain:</strong> Solana</li>
+            <li><strong>Total supply:</strong> 1,000,000,000 $FOXA</li>
+            <li><strong>Standard:</strong> SPL token</li>
+            <li><strong>Contract address:</strong> <span class="mono">TODO_SOLANA_MINT_ADDRESS</span></li>
+          </ul>
+
+          <h3>2. Tokenomics &amp; distribution</h3>
+          <p>
+            FOXANA follows a simple, community-centric tokenomics model. All major
+            allocations are clearly defined and linked to on-chain addresses.
+          </p>
+          <ul>
+            <li><strong>Community &amp; Airdrops (40%):</strong> quests, campaigns, rewards.</li>
+            <li><strong>Liquidity &amp; LP rewards (20%):</strong> initial and future liquidity, incentives.</li>
+            <li><strong>Marketing &amp; KOLs (15%):</strong> vested allocations for partners and influencers.</li>
+            <li><strong>DAO Treasury (15%):</strong> long-term development and ecosystem support.</li>
+            <li><strong>Builders &amp; Reserve (10%):</strong> rewards to contributors, bug bounties, experiments.</li>
+          </ul>
+          <p>
+            Exact wallet addresses for each allocation should be published on the
+            website and in public docs after deployment.
+          </p>
+
+          <h3>3. Liquidity &amp; security</h3>
+          <p>To reduce rug-pull risk, FOXANA aims to follow these principles:</p>
+          <ul>
+            <li>
+              Initial liquidity is added to a Solana DEX (e.g. Raydium or Orca).
+              LP tokens are either locked for a defined period or burned.
+            </li>
+            <li>
+              There is no hidden mint function that can arbitrarily increase supply
+              after launch.
+            </li>
+            <li>
+              Any admin privileges are documented and, where possible, removed or
+              moved to a multisig.
+            </li>
+            <li>
+              KOL and marketing allocations are subject to vesting schedules to avoid
+              instant dumps.
+            </li>
+          </ul>
+
+          <h3>4. Utility &amp; use cases</h3>
+          <p>
+            FOXANA is first and foremost a meme coin. However, it is designed to be
+            integrated into trader tooling and analytics:
+          </p>
+          <ul>
+            <li>Access tiers for bots, dashboards or research reports for $FOXA holders.</li>
+            <li>Discounts for services when paying in $FOXA.</li>
+            <li>Governance weight for choosing new features, integrations and markets.</li>
+          </ul>
+
+          <h3>5. Governance &amp; community</h3>
+          <p>
+            FOXANA governance begins off-chain (community votes, Telegram/X polls)
+            and can gradually move on-chain via DAO tooling. The DAO treasury is
+            expected to be managed by a multisig controlled by trusted community
+            members and/or a DAO.
+          </p>
+
+          <h3>6. Legal &amp; risk disclaimer</h3>
+          <p><strong>FOXANA is a high-risk, experimental meme coin.</strong></p>
+          <ul>
+            <li>
+              $FOXA is <strong>not</strong> a licensed financial product, security,
+              stock or investment contract.
+            </li>
+            <li>
+              Nothing on this website, in the docs or in the community channels
+              constitutes financial advice.
+            </li>
+            <li>
+              The value of $FOXA can go to zero. Never invest more than you can
+              afford to lose.
+            </li>
+            <li>
+              Regulatory treatment of crypto assets varies by jurisdiction. Each
+              user is responsible for understanding and complying with local laws.
+            </li>
+          </ul>
+
+          <h3>7. Security recommendations for users</h3>
+          <ul>
+            <li>Always verify the correct token mint address before buying.</li>
+            <li>Use reputable Solana wallets and keep your seed phrase offline.</li>
+            <li>Beware of fake websites, phishing links and impersonator accounts.</li>
+            <li>Double-check contract links from official FOXANA channels only.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq">
+        <div class="section-header">
+          <div class="section-kicker">FAQ</div>
+          <h2 class="section-title">Frequently asked questions</h2>
+          <p class="section-subtitle">
+            A few quick answers you can expand later in a full FAQ page.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="faq-item">
+            <div class="faq-q">Is FOXANA a safe investment?</div>
+            <div class="faq-a">
+              FOXANA is a meme coin and therefore inherently high-risk and highly
+              volatile. The team aims for transparent tokenomics and liquidity
+              setup, but there are <strong>no guarantees</strong>. Do your own
+              research.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Will there be a presale?</div>
+            <div class="faq-a">
+              If a presale is planned, its terms (allocation, price, vesting,
+              liquidity plan) will be published on official channels and verified
+              with on-chain links. Avoid any “DM presale” offers — they are most
+              likely scams.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">How can I contribute?</div>
+            <div class="faq-a">
+              Create memes, write threads, build tools, help moderate chats, record
+              videos — FOXANA is meant to be a community project. Contributions can
+              be rewarded from the community and builder allocations at the
+              discretion of the pack.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Is there a roadmap guarantee?</div>
+            <div class="faq-a">
+              No. The roadmap is an intent, not a binding promise. Crypto markets
+              change quickly; community feedback and feasibility can adjust
+              priorities over time.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          FOXANA is a community meme project on Solana. Nothing here is financial
+          advice. Be the fox, not the prey. 🦊
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const petToggle = document.getElementById("pet-toggle");
+      const foxWrapper = document.getElementById("fox-wrapper");
+      const foxStatus = document.getElementById("fox-status");
+      const petHand = document.getElementById("pet-hand");
+
+      let petMode = false;
+      let isMouseDownOnFox = false;
+
+      function setStatus(text, emoji) {
+        foxStatus.innerHTML = `<span>${emoji}</span> ${text}`;
+      }
+
+      function enablePetMode() {
+        petMode = true;
+        document.body.classList.add("pet-mode");
+        petToggle.textContent = "⛔ Stop petting";
+        petHand.classList.add("visible");
+        setStatus("FOXANA is ready for pets. Move your hand over her fluffy head.", "✨");
+      }
+
+      function disablePetMode() {
+        petMode = false;
+        document.body.classList.remove("pet-mode");
+        petToggle.textContent = "✋ Pet the fox";
+        petHand.classList.remove("visible", "pet-down");
+        foxWrapper.classList.remove("being-petted", "pet-active");
+        setStatus("FOXANA is chilling. Tap \"Pet the fox\" to wake her up.", "💤");
+      }
+
+      petToggle.addEventListener("click", () => {
+        if (petMode) {
+          disablePetMode();
+        } else {
+          enablePetMode();
+        }
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (!petMode) return;
+        petHand.style.left = e.clientX + "px";
+        petHand.style.top = e.clientY + "px";
+      });
+
+      foxWrapper.addEventListener("mouseenter", () => {
+        if (!petMode) return;
+        foxWrapper.classList.add("being-petted");
+        setStatus("FOXANA is happy. Keep petting!", "💖");
+      });
+
+      foxWrapper.addEventListener("mouseleave", () => {
+        foxWrapper.classList.remove("being-petted");
+        if (petMode) {
+          setStatus("FOXANA is waiting for your hand again.", "🦊");
+        }
+      });
+
+      foxWrapper.addEventListener("mousedown", (e) => {
+        if (!petMode) return;
+        isMouseDownOnFox = true;
+        petHand.classList.add("pet-down");
+        foxWrapper.classList.add("pet-active");
+        setStatus("FOXANA is purring inside her Solana woods.", "😌");
+        setTimeout(() => {
+          foxWrapper.classList.remove("pet-active");
+        }, 600);
+      });
+
+      document.addEventListener("mouseup", () => {
+        if (!petMode) return;
+        isMouseDownOnFox = false;
+        petHand.classList.remove("pet-down");
+        foxWrapper.classList.add("being-petted");
+        setStatus("Soft pets only. FOXANA approves.", "🦊");
+      });
+
+      // Start in idle mode
+      disablePetMode();
+    })();
+  </script>
+</body>
+</html>
